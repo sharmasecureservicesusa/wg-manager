@@ -26,23 +26,21 @@ Refer to the list in the main readme file.
 sudo apt-get update && sudo apt-get install git python3 python3-pip python3-venv -y
 ```
 
-### Node.JS: Ubuntu
+### Node.JS
 ```
-curl -sL https://deb.nodesource.com/setup_13.x | sudo bash -
+# Using Ubuntu
+curl -fsSL https://deb.nodesource.com/setup_14.x | sudo -E bash -
 sudo apt-get install -y nodejs
+
+# Using Debian, as root
+curl -fsSL https://deb.nodesource.com/setup_14.x | bash -
+apt-get install -y nodejs
 ```
 
-### Node.JS: Debian
-```
-sudo apt install curl
-curl -sL https://deb.nodesource.com/setup_13.x | sudo bash -
-sudo apt-get install -y nodejs
-```
 ### WireGuard: Ubuntu
 #### 18.04 and later
 ```
-sudo apt update
-sudo apt install wireguard wireguard-tools -y
+sudo apt update && sudo apt install wireguard wireguard-tools -y
 ```
 #### 16.04 and earlier
 ```
@@ -76,20 +74,20 @@ sudo apt install wireguard wireguard-tools -y
 ## 3. Building front-end
 ```
 # Building frontend
-sudo git clone https://github.com/perara/wg-manager.git /opt/wg-manager
-cd /opt/wg-manager/wg_dashboard_frontend
-sudo npm install > /dev/null && sudo npm install @angular/cli > /dev/null
-sudo node_modules/@angular/cli/bin/ng build --configuration="production"
+git clone https://github.com/perara/wg-manager.git
+cd wg-manager/wg-manager-frontend
+npm install --unsafe-perm > /dev/null && npm install @angular/cli > /dev/null
+node_modules/@angular/cli/bin/ng build --configuration="production"
 ```
-One thing to be aware of is that when issuing the `sudo node_modules/@angular/cli/bin/ng build --configuration="production"` command, if you do not have enough memory on your server, the process will get "Killed". This happens when trying to compile on the lowest tier DIgital Ocean droplet. To get around this you can either add more memory or create a swap file. Here is a great guide on [creating a swap file](https://linuxize.com/post/create-a-linux-swap-file/).
+One thing to be aware of is that when issuing the `sudo node_modules/@angular/cli/bin/ng build --configuration="production"` command, if you do not have enough memory on your server, the process will get "Killed". This is likely to happen when trying to compile on the lowest machines with less than 1.5GB of memory. To get around this you can either add more memory or create a swap file. Here is a great guide on [creating a swap file](https://linuxize.com/post/create-a-linux-swap-file/).
 
 ## 4. Setup back-end
 ```
-sudo mv dist ../wg_dashboard_backend/build
-cd ../wg_dashboard_backend/
-sudo python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-pip install uvicorn
+mv dist ../wg-manager-backend/build
+cd ../wg-manager-backend/
+python3 -m venv venv && source venv/bin/activate
+pip3 install -r requirements.txt
+pip3 install uvicorn
 uvicorn main:app --host=0.0.0.0
 ```
 

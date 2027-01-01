@@ -2,6 +2,11 @@
 The wg-manager provides an easy-to-use graphical web interface to import, setup, and manage WireGuard server(s).
 [See Here](https://github.com/perara/wg-manager#Showcase)
 
+## Contributions
+All contributions are very much appreciated, and please, to ease the merging process, target your pull requests to the [development] branch (https://github.com/perara/wg-manager/tree/dev) branch to prevent merge conflicts. Thanks!
+
+## Features
+
 The features of wg-manager includes:
 
 **Server**
@@ -64,8 +69,8 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: 8888
-      ADMIN_PASSWORD: admin
       ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin
       WEB_CONCURRENCY: 1
 ```
 or [plain docker here](./docs/guides/docker_configuration.md)
